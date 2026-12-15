@@ -1,0 +1,32 @@
+{
+  // The project repo first, then each submodule as its own root (its tree, its git in Source Control).
+  "folders": [
+    { "path": ".", "name": "runit-project" },
+    { "path": "runit-esp", "name": "runit-esp" },
+    { "path": "runit-app", "name": "runit-app" }
+  ],
+  "settings": {
+    // The submodules show as their own roots, not again inside runit-project's tree.
+    "files.exclude": {
+      "runit-esp": true,
+      "runit-app": true
+    },
+    "git.detectSubmodules": true,
+    "git.openRepositoryInParentFolders": "always",
+
+    // ESP-IDF builds runit-esp; CMake Tools stays idle (no kit, no configure on open or edit). Each one's own ESP-IDF
+    // install (idf.currentSetup) and serial port (idf.port) go in their user settings, not here.
+    "idf.extensionActivationMode": "always",
+    "idf.sdkconfigFilePath": "${workspaceFolder:runit-esp}/config/sdkconfig.esp32s3",
+    "idf.flashType": "UART",
+    "cmake.configureOnOpen": false,
+    "cmake.configureOnEdit": false,
+    "cmake.automaticReconfigure": false,
+    "cmake.enableAutomaticKitScan": false,
+    "tasks.statusbar.default.hide": true,
+
+    // clangd's settings are window-wide. It asks the ESP toolchain's compilers (wherever they are installed, on Linux or
+    // Windows) for their system headers. Its path (clangd.path, the esp-clangd of ESP-IDF) goes in user settings.
+    "clangd.arguments": ["--background-index", "--query-driver=**/xtensa-esp*-elf-*,**/riscv32-esp-elf-*"]
+  }
+}

@@ -1,0 +1,2 @@
+# Each one's own VS Code settings (ESP-IDF install, serial port, clangd path): the shared ones are in runit.code-workspace.
+.vscode/settings.json
