@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>runIT · Stop fiddling, just run it.</title>
+<meta name="description" content="Your custom ESP32 board, one firmware, one simple app. Describe the hardware, drop in logic, scale from one board to many. Open source.">
+<meta name="theme-color" content="#151618">
+<meta property="og:type" content="website">
+<meta property="og:title" content="runIT · Stop fiddling, just run it.">
+<meta property="og:description" content="Your custom ESP32 board, one firmware, one simple app. Describe the hardware, drop in logic, scale from one board to many.">
+<meta property="og:url" content="https://prukasz.github.io/runit-project/">
+<meta property="og:image" content="https://prukasz.github.io/runit-project/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script>if ('IntersectionObserver' in window) document.documentElement.classList.add('js');</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #151618;
+    --bg-2: #1b1c1f;
+    --surface: #222327;
+    --surface-2: #2a2b30;
+    --border: #33353b;
+    --text: #ececee;
+    --muted: #a3a4ab;
+    --faint: #75767d;
+    --accent: #f39237;
+    --accent-2: #ffb36b;
+    --blue: #4ea1f3;
+    --green: #3ccf8e;
+    --radius: 14px;
+    --max: 1160px;
+    --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  section { padding: 96px 0; }
+  .eyebrow {
+    display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -.02em; }
+  h2 { font-size: clamp(30px, 4vw, 44px); margin: 10px 0 16px; }
+  h3 { font-size: 19px; letter-spacing: -.01em; }
+  .lead { color: var(--muted); font-size: 19px; max-width: 720px; margin: 0; }
+  .center { text-align: center; }
+  .center .lead { margin: 0 auto; }
+
+  /* Navigation */
+  nav.top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(21, 22, 24, .82); backdrop-filter: saturate(160%) blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, .06);
+  }
+  nav.top .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+  .logo { font-weight: 800; font-size: 21px; text-decoration: none; letter-spacing: -.02em; }
+  .logo span { color: var(--accent); }
+  nav.top .links { display: flex; gap: 24px; margin-left: auto; }
+  nav.top .links a { color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav.top .links a:hover { color: var(--text); }
+  @media (max-width: 820px) { nav.top .links { display: none; } nav.top .btn { margin-left: auto; } }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 10px;
+    font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid transparent;
+    transition: transform .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.primary { background: var(--accent); color: #1a1208; }
+  .btn.primary:hover { background: var(--accent-2); }
+  .btn.ghost { border-color: var(--border); background: var(--surface); }
+  .btn.ghost:hover { border-color: #4a4c54; }
+  .btn.small { padding: 7px 14px; font-size: 14px; }
+  .btn svg { width: 18px; height: 18px; }
+
+  /* Hero */
+  .hero { padding: 88px 0 0; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -40% -10% auto; height: 900px; z-index: -1;
+    background:
+      radial-gradient(600px 340px at 50% 30%, rgba(243, 146, 55, .20), transparent 70%),
+      radial-gradient(500px 300px at 80% 10%, rgba(78, 161, 243, .12), transparent 70%);
+  }
+  .hero h1 { font-size: clamp(44px, 7vw, 82px); font-weight: 800; letter-spacing: -.035em; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero .lead { font-size: clamp(18px, 2.2vw, 21px); margin: 22px auto 0; max-width: 760px; }
+  .hero .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; margin-bottom: 26px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--border); color: var(--muted); font-size: 14px;
+  }
+  .pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(243, 146, 55, .18); }
+  .window {
+    margin: 64px auto 0; max-width: 1080px; border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--border); background: var(--bg-2);
+    box-shadow: 0 40px 120px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .02);
+  }
+  .window .bar { display: flex; gap: 7px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
+  .window .bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3b41; }
+  .window figcaption { padding: 12px 18px; color: var(--faint); font-size: 14px; border-top: 1px solid var(--border); }
+  .hero .window { margin-bottom: -1px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+
+  /* Hook */
+  .hook { background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .hook p { font-size: clamp(20px, 2.6vw, 27px); line-height: 1.5; max-width: 900px; margin: 0 auto; text-align: center; color: var(--muted); }
+  .hook p strong { color: var(--text); }
+
+  /* Cards */
+  .grid { display: grid; gap: 18px; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .grid > * { min-width: 0; }
+  @media (max-width: 900px) { .g3, .g2 { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px;
+    transition: border-color .2s ease, transform .2s ease;
+  }
+  a.card { text-decoration: none; display: block; }
+  a.card:hover { border-color: #4b4d55; transform: translateY(-2px); }
+  .card p { color: var(--muted); margin: 10px 0 0; }
+  .card .tag { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+  .card .more { display: inline-block; margin-top: 16px; color: var(--text); font-size: 14px; font-weight: 600; }
+  .heading { margin-bottom: 48px; }
+
+  .icon {
+    width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 18px;
+    background: rgba(243, 146, 55, .12); color: var(--accent);
+  }
+  .icon svg { width: 24px; height: 24px; }
+  .big .card { padding: 34px; }
+  .big h3 { font-size: 23px; }
+  .big p { font-size: 17px; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); background: var(--border); }
+  @media (max-width: 900px) { .features { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .features { grid-template-columns: 1fr; } }
+  .features div { background: var(--surface); padding: 24px 26px; }
+  .features h3 { font-size: 16px; }
+  .features p { color: var(--muted); margin: 6px 0 0; font-size: 15px; }
+
+  /* Showcase */
+  .show { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; margin-top: 88px; }
+  .show:first-of-type { margin-top: 0; }
+  .show.flip { grid-template-columns: 7fr 5fr; }
+  .show.flip .text { order: 2; }
+  @media (max-width: 900px) { .show, .show.flip { grid-template-columns: 1fr; gap: 28px; } .show.flip .text { order: 0; } }
+  .show .text p { color: var(--muted); font-size: 17px; }
+  .show ul { list-style: none; padding: 0; margin: 18px 0 0; }
+  .show li { padding-left: 28px; position: relative; margin: 8px 0; color: var(--muted); }
+  .show li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 10px; height: 6px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
+  .show .window { margin: 0; }
+
+  /* Steps */
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; counter-reset: step; }
+  @media (max-width: 1000px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .steps { grid-template-columns: 1fr; } }
+  .step { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; position: relative; }
+  .step::before {
+    counter-increment: step; content: counter(step);
+    display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; margin-bottom: 16px;
+    font-weight: 700; font-size: 15px;
+  }
+  .step.on-app::before { background: rgba(78, 161, 243, .14); color: var(--blue); }
+  .step.on-board::before { background: rgba(60, 207, 142, .14); color: var(--green); }
+  .step p { color: var(--muted); margin: 8px 0 0; font-size: 15px; }
+  .step .where { position: absolute; top: 28px; right: 22px; font-size: 12px; font-family: var(--mono); color: var(--faint); }
+  .loop { margin-top: 18px; color: var(--faint); font-size: 15px; text-align: center; }
+
+  /* Diagram */
+  .diagram { background: var(--bg-2); border: 1px solid var(--border); border-radius: 18px; padding: 28px; margin-top: 8px; }
+  .diagram svg { width: 100%; height: auto; display: block; }
+  .diagram text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .points { margin-top: 28px; }
+  .points .card { padding: 22px 24px; }
+  .points h3 { font-size: 16px; }
+  .points p { font-size: 15px; margin-top: 6px; }
+
+  /* Board */
+  .board { display: grid; grid-template-columns: 4fr 7fr; gap: 64px; align-items: center; }
+  @media (max-width: 900px) { .board { grid-template-columns: 1fr; } .board .shot { max-width: 320px; margin: 0 auto; } }
+  .board .shot { filter: drop-shadow(0 30px 60px rgba(0, 0, 0, .6)); max-height: 720px; width: auto; margin: 0 auto; }
+  .specs { list-style: none; padding: 0; margin: 24px 0 28px; display: grid; gap: 12px; }
+  .specs li { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; color: var(--muted); }
+  .specs b { color: var(--text); }
+  .note { font-size: 15px; color: var(--faint); }
+
+  /* Get started */
+  .start { background: var(--bg-2); border-top: 1px solid var(--border); }
+  .code { position: relative; background: #0f1012; border: 1px solid var(--border); border-radius: 12px; margin-top: 14px; }
+  .code pre { margin: 0; padding: 18px 20px; overflow-x: auto; font: 14px/1.7 var(--mono); color: #d7d7db; }
+  .code pre .c { color: var(--faint); }
+  .code button {
+    position: absolute; top: 10px; right: 10px; border: 1px solid var(--border); background: var(--surface);
+    color: var(--muted); border-radius: 8px; padding: 4px 10px; font-size: 12px; cursor: pointer;
+  }
+  .code button:hover { color: var(--text); }
+  .req { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; }
+  .req li { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: 14px; color: var(--muted); }
+
+  /* Status and footer */
+  .status { text-align: center; }
+  .status .card { max-width: 820px; margin: 0 auto; padding: 36px; }
+  .status .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 26px; }
+  footer { border-top: 1px solid var(--border); padding: 40px 0; color: var(--faint); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; }
+  footer .links { display: flex; gap: 22px; margin-left: auto; flex-wrap: wrap; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--text); }
+
+  .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top">run<span>IT</span></a>
+    <div class="links">
+      <a href="#why">Why runIT</a>
+      <a href="#app">The app</a>
+      <a href="#how">How it works</a>
+      <a href="#board">The board</a>
+      <a href="#start">Get started</a>
+    </div>
+    <a class="btn ghost small" href="https://github.com/prukasz/runit-project">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+      GitHub
+    </a>
+  </div>
+</nav>
+
+<header class="hero center" id="top">
+  <div class="wrap">
+    <div class="pill"><i></i> Open source · ESP32-S3 and ESP32 · in active development</div>
+    <h1>Stop fiddling,<br><em>just run it.</em></h1>
+    <p class="lead">Your custom ESP32 board, one firmware, one simple app. Describe the hardware, drop in logic, scale from
+      one board to many. Or start right away with the runIT board.</p>
+    <div class="cta">
+      <a class="btn primary" href="#start">Get started</a>
+      <a class="btn ghost" href="https://github.com/prukasz/runit-project">View on GitHub</a>
+    </div>
+    <figure class="window">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      <img src="assets/app-code.webp" width="1800" height="1125"
+        alt="The runIT app: a block program that reads a voltage every 50 ms, maps it to an angle and moves a servo, next to the block library">
+    </figure>
+  </div>
+</header>
+
+<section class="hook">
+  <div class="wrap">
+    <p>Want to build an RC model with smart logic, put together a simple IoT project, or test an idea in minutes, plug and
+      play? Tired of writing the same code over and over, untangling wires and solving the power supply from scratch on
+      every project? <strong>runIT has you covered.</strong></p>
+  </div>
+</section>
+
+<section id="meet">
+  <div class="wrap">
+    <div class="heading center reveal">
+      <span class="eyebrow">Meet runIT</span>
+      <h2>Three pieces, one way of working</h2>
+      <p class="lead">The firmware runs on the board, the app talks to it, and the board is there if you would rather skip
+        the wiring.</p>
+    </div>
+    <div class="grid g3">
+      <a class="card reveal" href="https://github.com/prukasz/runit-esp">
+        <span class="tag">runit-esp</span>
+        <h3 style="margin-top:8px">One firmware, one project, many boards</h3>
+        <p>A ready-to-use framework for the ESP32, with the most common drivers built in and a simple block language for
+          your logic.</p>
+        <span class="more">The firmware →</span>
+      </a>
+      <a class="card reveal" href="https://github.com/prukasz/runit-app">
+        <span class="tag">runit-app</span>
+        <h3 style="margin-top:8px">From idea to working project in minutes</h3>
+        <p>Set up your boards, build the logic, test it live, debug it and steer it, straight from the app.</p>
+        <span class="more">The app →</span>
+      </a>
+      <a class="card reveal" href="https://github.com/prukasz/runit-board">
+        <span class="tag">runit-board</span>
+        <h3 style="margin-top:8px">An Arduino on steroids</h3>
+        <p>The demo board, ready to power your motors and sensors. It measures what they draw and handles far more than
+          5 V out of the box.</p>
+        <span class="more">The board →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="why" style="padding-top:0">
+  <div class="wrap">
+    <div class="heading center reveal">
+      <span class="eyebrow">Why runIT</span>
+      <h2>The big four</h2>
+    </div>
+    <div class="grid g2 big">
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+        <h3>Flash once, never compile again</h3>
+        <p>One firmware for every board. Add a part, change a pin, set up Wi-Fi: it takes seconds in the app, not a
+          build-and-flash cycle.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></div>
+        <h3>Logic that lives on the board</h3>
+        <p>Drop in blocks and the board runs them on its own: no phone, no PC, no cloud needed once it is set up, and it
+          starts again after a power cut.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="9" width="6" height="6" rx="1.5"/><rect x="16" y="3" width="6" height="6" rx="1.5"/><rect x="16" y="15" width="6" height="6" rx="1.5"/><path d="M8 12h4M12 12V6h4M12 12v6h4"/></svg></div>
+        <h3>Many boards, one machine</h3>
+        <p>Every board runs the same firmware, so any of them joins a project. Link them by wire or wirelessly and they
+          work as one device: each runs its own logic, and all of them share their parts and screens.</p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
+        <h3>See it work, live</h3>
+        <p>Every value, device and error on screen while it runs. Pause, step, change, try again.</p>
+      </div>
+    </div>
+
+    <div class="heading center reveal" style="margin:96px 0 40px">
+      <h2 style="font-size:clamp(26px,3vw,34px)">And everything you would otherwise build yourself</h2>
+    </div>
+    <div class="features reveal">
+      <div><h3>Describe your hardware, don't code it</h3><p>Tell runIT what is on your board; it knows the rest.</p></div>
+      <div><h3>Popular parts just work</h3><p>Servos, motors, sensors, displays, power chips: ready to use, nothing to install.</p></div>
+      <div><h3>Learn once, use everywhere</h3><p>A servo is a servo, on any pin, on any board. Swap a part, keep your logic.</p></div>
+      <div><h3>A screen in minutes</h3><p>Plug in a display, build the screen in the app and show your values, with no graphics code.</p></div>
+      <div><h3>Wireless out of the box</h3><p>Bluetooth from the app, or Wi-Fi through MQTT into your IoT or home automation setup.</p></div>
+      <div><h3>On your desk and in your pocket</h3><p>The app runs on your computer and on your Android phone: set up at the bench, take control in the field.</p></div>
+      <div><h3>Your phone is the remote</h3><p>Steer your model or machine from the app, and mix live control with the logic on the board.</p></div>
+      <div><h3>Updates over the air</h3><p>New firmware and new programs reach the board wirelessly: no cable, no taking the model apart.</p></div>
+      <div><h3>Record what happened</h3><p>Log values and events over time and look back at what your project did.</p></div>
+      <div><h3>Safe by default</h3><p>It watches the power, reacts to faults and stops everything when the controller is lost.</p></div>
+      <div><h3>Errors that tell you what to do</h3><p>Every problem comes with a plain message and a hint, not a number.</p></div>
+      <div><h3>Grows with you</h3><p>When blocks are not enough, write your own part or block in C; it shows up in the app by itself.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="app" style="padding-top:0">
+  <div class="wrap">
+    <div class="heading center reveal">
+      <span class="eyebrow">The app</span>
+      <h2>Everything in one place</h2>
+      <p class="lead">Set up the parts, draw the screens, keep an eye on the power. Then send it to the board and watch it run.</p>
+    </div>
+
+    <div class="show reveal">
+      <div class="text">
+        <h3 style="font-size:26px">Add a part in seconds</h3>
+        <p>Pick the part, pick the pin, set it up. The app knows every setting the part has, with sensible defaults, and
+          checks your choices before anything reaches the board.</p>
+        <ul>
+          <li>On a pin of the board or of a chip on it</li>
+          <li>On this board or on a board linked to it</li>
+          <li>Try its actions right away, before writing any logic</li>
+        </ul>
+      </div>
+      <figure class="window">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="assets/app-device.webp" width="1400" height="875" loading="lazy"
+          alt="Setting up a servo in the app: the board, the PWM pin, the servo type, pulse limits and its own operations">
+      </figure>
+    </div>
+
+    <div class="show flip reveal">
+      <div class="text">
+        <h3 style="font-size:26px">Screens without graphics code</h3>
+        <p>Drop labels, bars, arcs, LEDs and charts on the screen and bind them to your values. A screen on one board can
+          show the values of another.</p>
+        <ul>
+          <li>What you see in the app is what the display shows</li>
+          <li>Values update live while the program runs</li>
+        </ul>
+      </div>
+      <figure class="window">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="assets/app-screens.webp" width="1400" height="875" loading="lazy"
+          alt="The screen editor: widgets on the left, and a display of one board showing an angle read from another board">
+      </figure>
+    </div>
+
+    <div class="show reveal">
+      <div class="text">
+        <h3 style="font-size:26px">Power, handled</h3>
+        <p>Set a power budget, the limits of your supply and your battery. The board keeps within them, negotiates USB-C
+          PD, estimates the battery and responds to faults on its own.</p>
+      </div>
+      <figure class="window">
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="assets/app-power.webp" width="1400" height="875" loading="lazy"
+          alt="The power manager: budget mode, external supply limits and battery parameters">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="wrap">
+    <div class="heading center reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>From idea to running project</h2>
+      <p class="lead">Nothing to compile, nothing to flash again. Change it, send it, see it.</p>
+    </div>
+    <div class="steps reveal">
+      <div class="step on-app"><span class="where">app</span><h3>Describe</h3><p>Which parts are on each board and where they are connected.</p></div>
+      <div class="step on-app"><span class="where">app</span><h3>Build</h3><p>Put the logic together from blocks and draw the screens.</p></div>
+      <div class="step on-board"><span class="where">board</span><h3>Store</h3><p>The app sends the project to the board, which keeps it in its own memory.</p></div>
+      <div class="step on-board"><span class="where">board</span><h3>Run</h3><p>The board runs your logic on its own, and starts it again after a power cut.</p></div>
+      <div class="step on-app"><span class="where">app</span><h3>Watch and steer</h3><p>Live values, events and errors. Pause, step, take control.</p></div>
+    </div>
+    <p class="loop">↺ Tweak it and send it again: the change is on the board in seconds.</p>
+
+    <div class="heading center reveal" style="margin:96px 0 32px">
+      <h2 style="font-size:clamp(26px,3vw,34px)">One project, many boards</h2>
+      <p class="lead">Link boards by wire or wirelessly. They work as one machine, and one app reaches all of them.</p>
+    </div>
+    <div class="diagram reveal">
+      <svg viewBox="0 0 960 400" role="img" aria-labelledby="dg-title">
+        <title id="dg-title">The app on a desktop or an Android phone connects to the main board over Bluetooth, or over Wi-Fi through an MQTT broker. The main board links to board 2 by wire (UART) and to board 3 over Bluetooth.</title>
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8a8b92"/></marker>
+        </defs>
+        <!-- Controllers -->
+        <rect x="10" y="20" width="230" height="360" rx="16" fill="#1f2a38" stroke="#2f4a6b"/>
+        <text x="125" y="52" fill="#4ea1f3" font-size="14" font-weight="700" text-anchor="middle" letter-spacing="1.5">RUNIT-APP</text>
+        <rect x="34" y="76" width="182" height="96" rx="12" fill="#24344a" stroke="#4ea1f3"/>
+        <text x="125" y="118" fill="#ececee" font-size="17" font-weight="700" text-anchor="middle">Desktop</text>
+        <text x="125" y="142" fill="#a3a4ab" font-size="13" text-anchor="middle">at the bench</text>
+        <rect x="34" y="232" width="182" height="96" rx="12" fill="#24344a" stroke="#4ea1f3"/>
+        <text x="125" y="274" fill="#ececee" font-size="17" font-weight="700" text-anchor="middle">Android</text>
+        <text x="125" y="298" fill="#a3a4ab" font-size="13" text-anchor="middle">your phone is the remote</text>
+        <!-- Broker -->
+        <rect x="320" y="296" width="170" height="70" rx="35" fill="#3a2a1a" stroke="#f39237"/>
+        <text x="405" y="327" fill="#ececee" font-size="15" font-weight="700" text-anchor="middle">MQTT broker</text>
+        <text x="405" y="348" fill="#a3a4ab" font-size="12" text-anchor="middle">Wi-Fi · your network</text>
+        <!-- Main board -->
+        <rect x="560" y="140" width="180" height="120" rx="14" fill="#1c3328" stroke="#3ccf8e" stroke-width="1.5"/>
+        <text x="650" y="186" fill="#ececee" font-size="18" font-weight="700" text-anchor="middle">Main board</text>
+        <text x="650" y="210" fill="#a3a4ab" font-size="13" text-anchor="middle">own logic · parts</text>
+        <text x="650" y="230" fill="#a3a4ab" font-size="13" text-anchor="middle">screen</text>
+        <!-- Board 2, 3 -->
+        <rect x="800" y="40" width="150" height="100" rx="14" fill="#1c3328" stroke="#3ccf8e"/>
+        <text x="875" y="84" fill="#ececee" font-size="16" font-weight="700" text-anchor="middle">Board 2</text>
+        <text x="875" y="108" fill="#a3a4ab" font-size="13" text-anchor="middle">own logic · parts</text>
+        <rect x="800" y="260" width="150" height="100" rx="14" fill="#1c3328" stroke="#3ccf8e"/>
+        <text x="875" y="304" fill="#ececee" font-size="16" font-weight="700" text-anchor="middle">Board 3</text>
+        <text x="875" y="328" fill="#a3a4ab" font-size="13" text-anchor="middle">logic · parts · screen</text>
+        <!-- Links -->
+        <path d="M216 124 C 400 124, 420 180, 556 186" fill="none" stroke="#4ea1f3" stroke-width="2" marker-end="url(#arr)" marker-start="url(#arr)"/>
+        <text x="380" y="132" fill="#4ea1f3" font-size="13" text-anchor="middle">Bluetooth</text>
+        <path d="M216 280 C 260 280, 280 330, 316 331" fill="none" stroke="#f39237" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)" marker-start="url(#arr)"/>
+        <path d="M490 320 C 530 320, 540 250, 572 258" fill="none" stroke="#f39237" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)" marker-start="url(#arr)"/>
+        <text x="548" y="300" fill="#f39237" font-size="13" text-anchor="middle">Wi-Fi</text>
+        <path d="M740 170 C 770 170, 770 92, 796 92" fill="none" stroke="#3ccf8e" stroke-width="3" marker-end="url(#arr)" marker-start="url(#arr)"/>
+        <text x="760" y="118" fill="#3ccf8e" font-size="13" text-anchor="end">wire · UART</text>
+        <path d="M740 230 C 770 230, 770 308, 796 308" fill="none" stroke="#3ccf8e" stroke-width="2" stroke-dasharray="3 5" marker-end="url(#arr)" marker-start="url(#arr)"/>
+        <text x="760" y="290" fill="#3ccf8e" font-size="13" text-anchor="end">Bluetooth</text>
+      </svg>
+    </div>
+    <div class="grid g3 points">
+      <div class="card reveal"><h3>Every board is equal</h3><p>The same firmware runs on each, so a board joins a project just by being described in it.</p></div>
+      <div class="card reveal"><h3>Shared parts and screens</h3><p>Each board runs its own logic, and uses the motors, sensors and displays of linked boards as if they were its own.</p></div>
+      <div class="card reveal"><h3>Safe together</h3><p>When the controller is lost, every linked board stops, not just the one it was talking to.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="board">
+  <div class="wrap board">
+    <img class="shot reveal" src="assets/board.webp" width="620" height="997" loading="lazy" alt="The runIT demo board, top view">
+    <div class="reveal">
+      <span class="eyebrow">The runIT board</span>
+      <h2>Skip the wiring and the power supply puzzle</h2>
+      <p class="lead">runIT runs on your own ESP32 board. The runIT board is our demo board: it powers and drives motors,
+        servos and sensors from 5 V to 20 V, measures what everything draws and protects itself.</p>
+      <ul class="specs">
+        <li><b>Power outputs</b>: four H-bridges, up to 20 V and 5 A, for motors and actuators</li>
+        <li><b>Inputs that take 20 V</b>: eight analog and digital inputs, no level shifting needed</li>
+        <li><b>Two adjustable power supplies</b>: 4.5 V to 20 V, for the outputs or as a bench supply</li>
+        <li><b>Power from anywhere</b>: USB-C PD up to 20 V / 5 A, a battery or an adapter, or both</li>
+        <li><b>Eight servo and ESC channels</b> on standard 3-pin headers</li>
+        <li><b>Protected on every side</b>: e-fuses, reverse polarity, ESD, current limits and power alerts</li>
+      </ul>
+      <a class="btn ghost" href="https://github.com/prukasz/runit-board">Schematics and manufacturing files →</a>
+    </div>
+  </div>
+</section>
+
+<section class="start" id="start">
+  <div class="wrap">
+    <div class="heading center reveal">
+      <span class="eyebrow">Get started</span>
+      <h2>Up and running in three steps</h2>
+      <ul class="req" style="justify-content:center">
+        <li>ESP-IDF v6.1</li><li>Python 3.8+</li><li>Node.js LTS</li><li>Git</li>
+      </ul>
+    </div>
+    <div class="grid g3">
+      <div class="reveal">
+        <h3>1 · Get the code</h3>
+        <div class="code"><button type="button">Copy</button><pre>git clone --recurse-submodules \
+  https://github.com/prukasz/runit-project.git
+cd runit-project</pre></div>
+      </div>
+      <div class="reveal">
+        <h3>2 · Flash the firmware, once</h3>
+        <div class="code"><button type="button">Copy</button><pre>cd runit-esp
+<span class="c"># Linux and macOS</span>
+tools/idf.sh -t esp32s3 -p /dev/ttyUSB0
+<span class="c"># Windows</span>
+tools/idf.ps1 -t esp32s3 -p COM5</pre></div>
+      </div>
+      <div class="reveal">
+        <h3>3 · Start the app</h3>
+        <div class="code"><button type="button">Copy</button><pre>cd runit-app
+npm install
+npm run app</pre></div>
+      </div>
+    </div>
+    <p class="note center" style="margin-top:26px">Use <code>-t esp32</code> for ESP32 boards. More in the
+      <a href="https://github.com/prukasz/runit-project#getting-started">README</a>.</p>
+  </div>
+</section>
+
+<section class="status">
+  <div class="wrap">
+    <div class="card reveal">
+      <span class="eyebrow">Project status</span>
+      <h2 style="font-size:clamp(26px,3vw,34px)">Built in the open</h2>
+      <p class="lead" style="margin:0 auto">runIT is in active development. The board is built and running, and the
+        firmware and the app grow together with it. Ideas, bugs and pull requests are welcome.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/prukasz/runit-project">Star on GitHub</a>
+        <a class="btn ghost" href="https://github.com/users/prukasz/projects/1">Roadmap</a>
+        <a class="btn ghost" href="https://github.com/prukasz/runit-project/blob/main/CONTRIBUTING.md">Contribute</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#top">run<span>IT</span></a>
+    <span>Open source under the GPL v3.0 · © 2026 Łukasz Gójski and the runIT contributors</span>
+    <div class="links">
+      <a href="https://github.com/prukasz/runit-esp">Firmware</a>
+      <a href="https://github.com/prukasz/runit-app">App</a>
+      <a href="https://github.com/prukasz/runit-board">Board</a>
+      <a href="https://github.com/prukasz/runit-project/blob/main/LICENSE">License</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Copy buttons: copy the command text, without the comment lines.
+  document.querySelectorAll('.code button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var text = b.nextElementSibling.innerText.split('\n').filter(function (l) { return !/^\s*#/.test(l); }).join('\n');
+      navigator.clipboard.writeText(text).then(function () {
+        b.textContent = 'Copied';
+        setTimeout(function () { b.textContent = 'Copy'; }, 1500);
+      });
+    });
+  });
+  // Sections fade in as they scroll into view.
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+</script>
+</body>
+</html>
