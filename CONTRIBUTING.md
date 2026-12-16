@@ -4,7 +4,7 @@ Thanks for wanting to help. runIT is in active design: the firmware, the app and
 
 ## Where things go
 
-- **Bugs**: an issue in the repository they concern (`runit-esp` for the firmware, `runit-app` for the app)
+- **Bugs**: an issue in the repository they concern (`runit-esp` for the firmware, `runit-app` for the app, `runit-board` for the board)
 - **Ideas and questions**: Discussions in this repository
 - **Work in progress**: the project board
 

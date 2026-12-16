@@ -3,13 +3,15 @@
   "folders": [
     { "path": ".", "name": "runit-project" },
     { "path": "runit-esp", "name": "runit-esp" },
-    { "path": "runit-app", "name": "runit-app" }
+    { "path": "runit-app", "name": "runit-app" },
+    { "path": "runit-board", "name": "runit-board" }
   ],
   "settings": {
     // The submodules show as their own roots, not again inside runit-project's tree.
     "files.exclude": {
       "runit-esp": true,
-      "runit-app": true
+      "runit-app": true,
+      "runit-board": true
     },
     "git.detectSubmodules": true,
     "git.openRepositoryInParentFolders": "always",

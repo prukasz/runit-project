@@ -1,0 +1,9 @@
+[submodule "runit-board"]
+	path = runit-board
+	url = https://github.com/prukasz/runit-board.git
+[submodule "runit-esp"]
+	path = runit-esp
+	url = https://github.com/prukasz/runit-esp.git
+[submodule "runit-app"]
+	path = runit-app
+	url = https://github.com/prukasz/runit-app.git
