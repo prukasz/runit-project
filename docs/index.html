@@ -430,11 +430,11 @@
 
     <div class="heading center reveal" style="margin:96px 0 32px">
       <h2 style="font-size:clamp(26px,3vw,34px)">One project, many boards</h2>
-      <p class="lead">Link boards by wire or wirelessly. They work as one machine, and one app reaches all of them.</p>
+      <p class="lead">Link boards by wire or wirelessly. They work as one machine, and one app reaches all of them: switch from board to board to set up, program and watch each one.</p>
     </div>
     <div class="diagram reveal">
-      <svg viewBox="0 0 960 400" role="img" aria-labelledby="dg-title">
-        <title id="dg-title">The app on a desktop or an Android phone connects to the main board over Bluetooth, or over Wi-Fi through an MQTT broker. The main board links to board 2 by wire (UART) and to board 3 over Bluetooth.</title>
+      <svg viewBox="0 0 960 480" role="img" aria-labelledby="dg-title">
+        <title id="dg-title">The app on a desktop or an Android phone connects to the main board over Bluetooth, or over Wi-Fi through an MQTT broker. Node-RED, Home Assistant or any other MQTT client can join through the same broker. The main board links to board 2 by wire (UART) and to board 3 over Bluetooth.</title>
         <defs>
           <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#8a8b92"/></marker>
         </defs>
@@ -447,6 +447,7 @@
         <rect x="34" y="232" width="182" height="96" rx="12" fill="#24344a" stroke="#4ea1f3"/>
         <text x="125" y="274" fill="#ececee" font-size="17" font-weight="700" text-anchor="middle">Android</text>
         <text x="125" y="298" fill="#a3a4ab" font-size="13" text-anchor="middle">your phone is the remote</text>
+        <text x="125" y="356" fill="#4ea1f3" font-size="12" font-weight="700" text-anchor="middle">one app · every board</text>
         <!-- Broker -->
         <rect x="320" y="296" width="170" height="70" rx="35" fill="#3a2a1a" stroke="#f39237"/>
         <text x="405" y="327" fill="#ececee" font-size="15" font-weight="700" text-anchor="middle">MQTT broker</text>
@@ -469,13 +470,21 @@
         <path d="M216 280 C 260 280, 280 330, 316 331" fill="none" stroke="#f39237" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)" marker-start="url(#arr)"/>
         <path d="M490 320 C 530 320, 540 250, 572 258" fill="none" stroke="#f39237" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)" marker-start="url(#arr)"/>
         <text x="548" y="300" fill="#f39237" font-size="13" text-anchor="middle">Wi-Fi</text>
+        <path d="M216 256 C 400 256, 420 222, 556 222" fill="none" stroke="#4ea1f3" stroke-width="2" marker-end="url(#arr)" marker-start="url(#arr)"/>
+        <text x="380" y="232" fill="#4ea1f3" font-size="13" text-anchor="middle">Bluetooth</text>
+        <!-- Other MQTT clients -->
+        <path d="M405 370 L 405 400" fill="none" stroke="#f39237" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arr)" marker-start="url(#arr)"/>
+        <rect x="290" y="404" width="230" height="64" rx="14" fill="#2a2118" stroke="#f39237" stroke-dasharray="5 4"/>
+        <text x="405" y="432" fill="#ececee" font-size="14" font-weight="700" text-anchor="middle">Node-RED · Home Assistant</text>
+        <text x="405" y="452" fill="#a3a4ab" font-size="12" text-anchor="middle">or any other MQTT client</text>
         <path d="M740 170 C 770 170, 770 92, 796 92" fill="none" stroke="#3ccf8e" stroke-width="3" marker-end="url(#arr)" marker-start="url(#arr)"/>
         <text x="760" y="118" fill="#3ccf8e" font-size="13" text-anchor="end">wire · UART</text>
         <path d="M740 230 C 770 230, 770 308, 796 308" fill="none" stroke="#3ccf8e" stroke-width="2" stroke-dasharray="3 5" marker-end="url(#arr)" marker-start="url(#arr)"/>
         <text x="760" y="290" fill="#3ccf8e" font-size="13" text-anchor="end">Bluetooth</text>
       </svg>
     </div>
-    <div class="grid g3 points">
+    <div class="grid g2 points">
+      <div class="card reveal"><h3>One app, every board</h3><p>Switch the app from board to board to set up, program and watch each one, all through the one board it is connected to.</p></div>
       <div class="card reveal"><h3>Every board is equal</h3><p>The same firmware runs on each, so a board joins a project just by being described in it.</p></div>
       <div class="card reveal"><h3>Shared parts and screens</h3><p>Each board runs its own logic, and uses the motors, sensors and displays of linked boards as if they were its own.</p></div>
       <div class="card reveal"><h3>Safe together</h3><p>When the controller is lost, every linked board stops, not just the one it was talking to.</p></div>
