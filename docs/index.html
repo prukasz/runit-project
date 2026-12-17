@@ -85,7 +85,7 @@
   .btn svg { width: 18px; height: 18px; }
 
   /* Hero */
-  .hero { padding: 88px 0 0; position: relative; overflow: hidden; }
+  .hero { padding: 72px 0 64px; position: relative; overflow: hidden; }
   .hero::before {
     content: ""; position: absolute; inset: -40% -10% auto; height: 900px; z-index: -1;
     background:
@@ -95,21 +95,122 @@
   .hero h1 { font-size: clamp(44px, 7vw, 82px); font-weight: 800; letter-spacing: -.035em; }
   .hero h1 em { font-style: normal; color: var(--accent); }
   .hero .lead { font-size: clamp(18px, 2.2vw, 21px); margin: 22px auto 0; max-width: 760px; }
-  .hero .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+  .hero .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
   .pill {
-    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; margin-bottom: 26px; border-radius: 999px;
+    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; margin-bottom: 24px; border-radius: 999px;
     background: var(--surface); border: 1px solid var(--border); color: var(--muted); font-size: 14px;
   }
   .pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(243, 146, 55, .18); }
+
+  /* Interactive Hero Walkthrough */
+  .demo {
+    margin: 48px auto 0;
+    text-align: left;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--bg-2);
+    overflow: hidden;
+    box-shadow: 0 32px 90px -28px rgba(0, 0, 0, .75);
+  }
+  .stage { display: grid; grid-template-columns: 1.15fr 1fr; align-items: stretch; }
+  @media (max-width: 960px) { .stage { grid-template-columns: 1fr; } }
+  .pane-app {
+    border-right: 1px solid var(--border);
+    background: #141518;
+    display: flex;
+    align-items: center;
+    position: relative;
+  }
+  @media (max-width: 960px) { .pane-app { border-right: 0; border-bottom: 1px solid var(--border); } }
+  .app-viewport {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1280 / 747;
+    background: #18191c;
+    overflow: hidden;
+  }
+  .app-shot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .28s ease, filter .35s ease;
+    pointer-events: none;
+  }
+  .app-shot.active { opacity: 1; }
+  .pane-app.disconnected .app-shot.active { opacity: .28; filter: grayscale(.65); }
+  .app-overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .callout-box {
+    fill: rgba(243, 146, 55, 0.06);
+    stroke: #e09145;
+    stroke-width: 2.5;
+    rx: 8;
+    opacity: 0;
+    transition: opacity .25s ease;
+  }
+  .callout-box.on { opacity: 1; }
+  .callout-tag { opacity: 0; transition: opacity .25s ease; }
+  .callout-tag.on { opacity: 1; }
+  .disc-overlay {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .35s ease;
+  }
+  .pane-app.disconnected .disc-overlay { opacity: 1; }
+  .disc-card {
+    background: rgba(21, 22, 24, .92);
+    border: 1px solid #3f424a;
+    border-radius: 10px;
+    padding: 16px 22px;
+    text-align: center;
+    max-width: 310px;
+  }
+  .disc-card b { display: block; color: var(--text); font-size: 14px; margin-bottom: 4px; }
+  .disc-card span { color: var(--muted); font-size: 13px; }
+  .pane-hw { background: #141518; display: grid; place-items: center; padding: 10px 12px; }
+  .pane-hw svg { width: 100%; max-width: 580px; height: auto; display: block; }
+  .hw-part { transition: opacity .4s ease; }
+  .hw-hidden { opacity: 0; }
+  .timeline {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    border-top: 1px solid var(--border);
+    background: #17181b;
+  }
+  @media (max-width: 960px) { .timeline { grid-template-columns: repeat(3, 1fr); } }
+  .t-step {
+    position: relative;
+    border: 0;
+    border-right: 1px solid #26282e;
+    background: transparent;
+    color: var(--faint);
+    padding: 10px 8px 12px;
+    text-align: left;
+    cursor: pointer;
+    font: 500 11.5px/1.25 inherit;
+    transition: background .15s, color .15s;
+  }
+  .t-step:last-child { border-right: 0; }
+  .t-step:hover { background: rgba(255, 255, 255, .03); color: var(--muted); }
+  .t-step.active { color: var(--text); background: rgba(255, 255, 255, .04); }
+  .t-step small { display: block; font: 600 10px/1 var(--mono); color: var(--faint); margin-bottom: 3px; }
+  .t-step.active small { color: var(--accent); }
+  .t-prog { position: absolute; left: 0; bottom: 0; height: 2px; width: 0%; background: var(--accent); }
+
   .window {
-    margin: 64px auto 0; max-width: 1080px; border-radius: 16px; overflow: hidden;
+    margin: 0; max-width: 1080px; border-radius: 16px; overflow: hidden;
     border: 1px solid var(--border); background: var(--bg-2);
     box-shadow: 0 40px 120px -30px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .02);
   }
   .window .bar { display: flex; gap: 7px; padding: 12px 14px; border-bottom: 1px solid var(--border); }
   .window .bar i { width: 11px; height: 11px; border-radius: 50%; background: #3a3b41; }
   .window figcaption { padding: 12px 18px; color: var(--faint); font-size: 14px; border-top: 1px solid var(--border); }
-  .hero .window { margin-bottom: -1px; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
 
   /* Hook */
   .hook { background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
@@ -133,15 +234,6 @@
   .card .more { display: inline-block; margin-top: 16px; color: var(--text); font-size: 14px; font-weight: 600; }
   .heading { margin-bottom: 48px; }
 
-  .icon {
-    width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 18px;
-    background: rgba(243, 146, 55, .12); color: var(--accent);
-  }
-  .icon svg { width: 24px; height: 24px; }
-  .big .card { padding: 34px; }
-  .big h3 { font-size: 23px; }
-  .big p { font-size: 17px; }
-
   .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); background: var(--border); }
   @media (max-width: 900px) { .features { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 600px) { .features { grid-template-columns: 1fr; } }
@@ -160,22 +252,6 @@
   .show li { padding-left: 28px; position: relative; margin: 8px 0; color: var(--muted); }
   .show li::before { content: ""; position: absolute; left: 4px; top: 9px; width: 10px; height: 6px; border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(-45deg); }
   .show .window { margin: 0; }
-
-  /* Steps */
-  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; counter-reset: step; }
-  @media (max-width: 1000px) { .steps { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 600px) { .steps { grid-template-columns: 1fr; } }
-  .step { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; position: relative; }
-  .step::before {
-    counter-increment: step; content: counter(step);
-    display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; margin-bottom: 16px;
-    font-weight: 700; font-size: 15px;
-  }
-  .step.on-app::before { background: rgba(78, 161, 243, .14); color: var(--blue); }
-  .step.on-board::before { background: rgba(60, 207, 142, .14); color: var(--green); }
-  .step p { color: var(--muted); margin: 8px 0 0; font-size: 15px; }
-  .step .where { position: absolute; top: 28px; right: 22px; font-size: 12px; font-family: var(--mono); color: var(--faint); }
-  .loop { margin-top: 18px; color: var(--faint); font-size: 15px; text-align: center; }
 
   /* Diagram */
   .diagram { background: var(--bg-2); border: 1px solid var(--border); border-radius: 18px; padding: 28px; margin-top: 8px; }
@@ -230,9 +306,9 @@
   <div class="wrap">
     <a class="logo" href="#top">run<span>IT</span></a>
     <div class="links">
-      <a href="#why">Why runIT</a>
+      <a href="#why">Features</a>
       <a href="#app">The app</a>
-      <a href="#how">How it works</a>
+      <a href="#how">Multi-board</a>
       <a href="#board">The board</a>
       <a href="#start">Get started</a>
     </div>
@@ -253,11 +329,214 @@
       <a class="btn primary" href="#start">Get started</a>
       <a class="btn ghost" href="https://github.com/prukasz/runit-project">View on GitHub</a>
     </div>
-    <figure class="window">
-      <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-      <img src="assets/app-code.webp" width="1800" height="1125"
-        alt="The runIT app: an RC crawler program in blocks. Every 20 ms it reads the throttle and steering sticks, maps them to motor speed and a steering angle, and warns when the battery runs low, next to the block library">
-    </figure>
+
+    <div class="demo" aria-label="Interactive 9-step runIT walkthrough">
+      <div class="stage">
+        <!-- LEFT: Real runit-app screenshots -->
+        <div class="pane-app" id="pane-app">
+          <div class="app-viewport">
+            <img class="app-shot active" id="shot-0" src="assets/demo-1-servo-add.webp" alt="runit-app Devices: add Servo on PWM expander #0">
+            <img class="app-shot" id="shot-1" src="assets/demo-2-servo-test.webp" alt="runit-app Devices: live Position slider under Servo own operations">
+            <img class="app-shot" id="shot-2" src="assets/demo-3-pot-adc.webp" alt="runit-app Devices: onboard ADC for potentiometer on IN #0">
+            <img class="app-shot" id="shot-3" src="assets/demo-4-blocks-flow.webp" alt="runit-app Blocks: Loop -> Read pot -> Map 0-3.3V to 0-180° -> Servo">
+            <img class="app-shot" id="shot-4" src="assets/demo-6-boards.webp" alt="runit-app Boards: main board linked to 2nd display board over Bluetooth">
+            <img class="app-shot" id="shot-5" src="assets/demo-7-screens.webp" alt="runit-app Screens: LCD dashboard on 2nd board showing angle and current">
+            <img class="app-shot" id="shot-6" src="assets/app-device.webp" alt="runit-app Devices: Drive motor on Motor driver 1 H-bridge alongside servo and linked display board">
+
+            <svg class="app-overlay" viewBox="0 0 1280 747" aria-hidden="true">
+              <rect id="hi-tab-dev" class="callout-box" x="58" y="10" width="52" height="52" />
+              <rect id="hi-servo-pin" class="callout-box" x="308" y="492" width="604" height="50" />
+
+              <rect id="hi-slider-box" class="callout-box" x="798" y="294" width="464" height="58" />
+              <g id="live-slider-sync" class="callout-tag">
+                <rect x="808" y="312" width="450" height="30" fill="#232428" />
+                <line x1="822" y1="327" x2="1186" y2="327" stroke="#3c3f47" stroke-width="5" stroke-linecap="round" />
+                <line id="ov-slider-fill" x1="822" y1="327" x2="1004" y2="327" stroke="#4ea1f3" stroke-width="5" stroke-linecap="round" />
+                <circle id="ov-slider-knob" cx="1004" cy="327" r="9" fill="#ececee" stroke="#4ea1f3" stroke-width="3" />
+                <text id="ov-slider-val" x="1250" y="332" fill="#ececee" font-size="16" font-weight="600" font-family="ui-monospace, monospace" text-anchor="end">90</text>
+              </g>
+
+              <rect id="hi-adc-item" class="callout-box" x="20" y="330" width="218" height="54" />
+              <rect id="hi-adc-volt" class="callout-box" x="798" y="246" width="460" height="52" />
+
+              <rect id="hi-tab-code" class="callout-box" x="104" y="10" width="52" height="52" />
+
+              <rect id="hi-dbg-icon" class="callout-box" x="1216" y="180" width="48" height="46" />
+              <g id="ov-debug-live" class="callout-tag">
+                <line x1="758" y1="342" x2="758" y2="404" stroke="#d49142" stroke-width="1.5" stroke-dasharray="3 3" />
+                <rect x="714" y="312" width="88" height="30" rx="6" fill="#1e2229" stroke="#d49142" stroke-width="1.6" />
+                <text id="ov-dbg-v" x="758" y="332" fill="#ececee" font-size="15" font-family="ui-monospace, monospace" font-weight="600" text-anchor="middle">1.65 V</text>
+
+                <line x1="1012" y1="342" x2="1012" y2="404" stroke="#4ea1f3" stroke-width="1.5" stroke-dasharray="3 3" />
+                <rect x="974" y="312" width="76" height="30" rx="6" fill="#1e2229" stroke="#4ea1f3" stroke-width="1.6" />
+                <text id="ov-dbg-deg" x="1012" y="332" fill="#ececee" font-size="15" font-family="ui-monospace, monospace" font-weight="600" text-anchor="middle">90°</text>
+              </g>
+
+              <rect id="hi-board2" class="callout-box" x="286" y="334" width="884" height="394" />
+
+              <rect id="hi-tab-scr" class="callout-box" x="150" y="10" width="52" height="52" />
+              <rect id="hi-scr-board" class="callout-box" x="730" y="14" width="146" height="44" />
+
+              <rect id="hi-dc-chan" class="callout-box" x="236" y="354" width="664" height="56" />
+              <g id="ov-dc-volt" class="callout-tag">
+                <rect x="748" y="308" width="128" height="30" rx="6" fill="#1e2026" stroke="#d49142" stroke-width="1.5" />
+                <text id="ov-volt-txt" x="812" y="328" fill="#ececee" font-size="14" font-family="ui-monospace, monospace" font-weight="600" text-anchor="middle">Rail: 12 V</text>
+              </g>
+            </svg>
+
+            <div class="disc-overlay">
+              <div class="disc-card">
+                <b>App disconnected</b>
+                <span>Both ESP32 boards keep running from flash — knob, servo and remote display stay live.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Real board.webp + synchronized hardware peripherals -->
+        <div class="pane-hw">
+          <svg viewBox="0 0 600 436" role="img" aria-label="runIT board with servo on PWM 0, potentiometer on top input 0, and a linked 2nd landscape display board over Bluetooth">
+            <image href="assets/board.webp" x="154" y="116" width="182" height="293" />
+
+            <g id="hw-pot" class="hw-part hw-hidden">
+              <path d="M 184 76 V 123" fill="none" stroke="#4d5159" stroke-width="2" />
+              <path d="M 192 76 V 123" fill="none" stroke="#5a85b0" stroke-width="2.2" />
+              <path d="M 200 76 V 123" fill="none" stroke="#a63c3c" stroke-width="2" />
+              <circle cx="192" cy="50" r="23" fill="#2b2d33" stroke="#5a5e68" stroke-width="1.5" />
+              <circle cx="192" cy="50" r="14.5" fill="#b8bcc4" stroke="#7c808a" stroke-width="1.2" />
+              <g id="pot-knob" style="transform-origin: 192px 50px">
+                <line x1="192" y1="50" x2="192" y2="38" stroke="#22242a" stroke-width="2.6" stroke-linecap="round" />
+                <circle cx="192" cy="50" r="2.5" fill="#464952" />
+              </g>
+              <text x="158" y="46" fill="#ececee" font-size="13" font-weight="600" text-anchor="end">Potentiometer</text>
+              <text id="hw-pot-txt" x="158" y="63" fill="#a3a4ab" font-size="12" font-family="ui-monospace, monospace" text-anchor="end">IN #0 · 1.65 V</text>
+            </g>
+
+            <circle id="ring-in0" cx="192" cy="124" r="8" fill="none" stroke="#d89648" stroke-width="1.8" opacity="0" style="transition:opacity .3s" />
+
+            <g id="hw-servo" class="hw-part">
+              <path d="M 110 350 H 166" fill="none" stroke="#c8732d" stroke-width="2.2" />
+              <path d="M 110 356 H 166" fill="none" stroke="#a63c3c" stroke-width="2" />
+              <path d="M 110 362 H 166" fill="none" stroke="#6c492a" stroke-width="2" />
+              <rect x="24" y="326" width="84" height="54" rx="5" fill="#2c2f36" stroke="#535763" stroke-width="1.5" />
+              <rect x="15" y="346" width="102" height="11" rx="2.5" fill="#353942" stroke="#535763" stroke-width="1.2" />
+              <path d="M 34 353 A 32 32 0 0 1 98 353" fill="none" stroke="#454852" stroke-width="1.2" stroke-dasharray="3 3" />
+              <g id="servo-arm" style="transform-origin: 66px 353px">
+                <circle cx="66" cy="353" r="10" fill="#d8dbe0" stroke="#8a8e98" stroke-width="1.2" />
+                <rect x="61" y="319" width="10" height="36" rx="5" fill="#e6e8ec" stroke="#9ea2ac" stroke-width="1" />
+                <circle cx="66" cy="353" r="2.8" fill="#555963" />
+              </g>
+              <text x="66" y="400" fill="#ececee" font-size="13" font-weight="600" text-anchor="middle">Servo</text>
+              <text id="hw-servo-txt" x="66" y="417" fill="#a3a4ab" font-size="12" font-family="ui-monospace, monospace" text-anchor="middle">PWM #0 · 90°</text>
+            </g>
+
+            <circle id="ring-pwm0" cx="167" cy="356" r="9" fill="none" stroke="#d89648" stroke-width="1.8" opacity="1" style="transition:opacity .3s" />
+
+            <g id="hw-board2" class="hw-part hw-hidden">
+              <line x1="338" y1="252" x2="394" y2="252" stroke="#6f7c8c" stroke-width="1.8" stroke-dasharray="4 4" />
+              <g transform="translate(366, 252)">
+                <circle cx="0" cy="0" r="13" fill="#1b1d23" stroke="#5d728a" stroke-width="1.3" />
+                <path d="M -3.6 -3.6 L 4 3.1 L 0 6.8 V -6.8 L 4 -3.1 L -3.6 3.6" fill="none" stroke="#8cb2db" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <text x="366" y="279" fill="#8a929e" font-size="10.5" font-family="ui-monospace, monospace" text-anchor="middle">BLE</text>
+
+              <rect x="394" y="178" width="196" height="148" rx="7" fill="#c79b2e" stroke="#9e781e" stroke-width="1.5" />
+              <circle cx="403" cy="187" r="4" fill="#c4c8d0" stroke="#6d717a" stroke-width="1" />
+              <circle cx="581" cy="187" r="4" fill="#c4c8d0" stroke="#6d717a" stroke-width="1" />
+              <circle cx="403" cy="317" r="4" fill="#c4c8d0" stroke="#6d717a" stroke-width="1" />
+              <circle cx="581" cy="317" r="4" fill="#c4c8d0" stroke="#6d717a" stroke-width="1" />
+
+              <rect x="412" y="190" width="160" height="124" rx="4" fill="#121317" stroke="#2d3038" stroke-width="1.5" />
+              <text x="421" y="205" fill="#e08935" font-size="9" font-weight="700" letter-spacing="0.3">SERVO MONITOR</text>
+              <text x="563" y="205" fill="#52b788" font-size="8.5" font-weight="700" text-anchor="end">LIVE</text>
+
+              <path d="M 432.8 279.2 A 30 30 0 1 1 475.2 279.2" fill="none" stroke="#282b33" stroke-width="6.5" stroke-linecap="round" />
+              <path id="hw-scr-arc" d="M 432.8 279.2 A 30 30 0 1 1 475.2 279.2" fill="none" stroke="#e08935" stroke-width="6.5" stroke-linecap="round" stroke-dasharray="141.4" stroke-dashoffset="70.7" />
+              <text id="hw-scr-deg" x="454" y="261" fill="#ececee" font-size="14" font-weight="700" text-anchor="middle">90°</text>
+              <text x="454" y="276" fill="#8a8c94" font-size="8" text-anchor="middle">ANGLE</text>
+
+              <text x="498" y="229" fill="#8a8c94" font-size="8">CURRENT</text>
+              <text id="hw-scr-amp" x="498" y="246" fill="#639cd9" font-size="13" font-family="ui-monospace, monospace" font-weight="700">0.18 A</text>
+              <rect x="498" y="254" width="65" height="7.5" rx="3.75" fill="#23262e" />
+              <rect id="hw-scr-bar" x="498" y="254" width="24" height="7.5" rx="3.75" fill="#639cd9" />
+
+              <text x="498" y="284" fill="#8a8c94" font-size="8">POT</text>
+              <text id="hw-scr-volt" x="563" y="284" fill="#d4d6dc" font-size="10.5" font-family="ui-monospace, monospace" font-weight="600" text-anchor="end">1.65 V</text>
+
+              <text x="492" y="346" fill="#ececee" font-size="12" font-weight="600" text-anchor="middle">Board 2 · Display</text>
+              <text x="492" y="361" fill="#a3a4ab" font-size="11" font-family="ui-monospace, monospace" text-anchor="middle">same runit-esp</text>
+            </g>
+
+            <g id="hw-dc" class="hw-part hw-hidden">
+              <path d="M 332 138 H 374 V 91 H 416" fill="none" stroke="#a63c3c" stroke-width="2.2" />
+              <path d="M 332 149 H 384 V 107 H 416" fill="none" stroke="#4d5159" stroke-width="2.2" />
+              <rect x="416" y="88" width="6" height="5" rx="1" fill="#b38852" />
+              <rect x="416" y="105" width="6" height="5" rx="1" fill="#b38852" />
+              <rect x="422" y="80" width="12" height="38" rx="2" fill="#3a3d45" stroke="#525660" stroke-width="1.2" />
+              <rect x="434" y="76" width="76" height="46" rx="4" fill="#6f747e" stroke="#4d515a" stroke-width="1.4" />
+              <line x1="448" y1="87" x2="496" y2="87" stroke="#535761" stroke-width="1.2" />
+              <line x1="448" y1="111" x2="496" y2="111" stroke="#535761" stroke-width="1.2" />
+              <rect x="510" y="88" width="10" height="22" rx="1.5" fill="#595d66" stroke="#464a52" />
+              <rect x="520" y="96" width="18" height="6" rx="1.5" fill="#bcc0c8" />
+              <g id="dc-shaft" style="transform-origin: 538px 99px">
+                <circle cx="538" cy="99" r="7" fill="#9ea3ad" stroke="#4d515a" stroke-width="1.2" />
+                <line x1="538" y1="93" x2="538" y2="105" stroke="#2c2f36" stroke-width="2" stroke-linecap="round" />
+              </g>
+              <text x="472" y="65" fill="#ececee" font-size="12.5" font-weight="600" text-anchor="middle">DC motor</text>
+              <rect x="443" y="130" width="58" height="20" rx="4" fill="#212329" stroke="#555964" stroke-width="1.1" />
+              <text id="hw-dc-volt" x="472" y="144" fill="#d89648" font-size="11" font-family="ui-monospace, monospace" font-weight="600" text-anchor="middle">12 V</text>
+            </g>
+
+            <g id="hw-exp-i2c" class="hw-part hw-hidden">
+              <path d="M 102 150 H 128 V 164 H 158" fill="none" stroke="#a63c3c" stroke-width="1.5" />
+              <path d="M 102 156 H 124 V 170 H 158" fill="none" stroke="#5a85b0" stroke-width="1.5" />
+              <path d="M 102 162 H 120 V 176 H 158" fill="none" stroke="#c89b44" stroke-width="1.5" />
+              <path d="M 102 168 H 116 V 182 H 158" fill="none" stroke="#4d5159" stroke-width="1.5" />
+              <rect x="44" y="140" width="58" height="36" rx="4" fill="#272a31" stroke="#505460" stroke-width="1.4" />
+              <rect x="65" y="151" width="16" height="14" rx="1.5" fill="#9aa0aa" stroke="#595e68" />
+              <text x="73" y="191" fill="#a3a4ab" font-size="11" text-anchor="middle">Sensor · I2C</text>
+            </g>
+
+            <g id="hw-exp-s2" class="hw-part hw-hidden">
+              <path d="M 105 251 H 134 V 314 H 166" fill="none" stroke="#c8732d" stroke-width="1.8" />
+              <path d="M 105 256 H 129 V 319 H 166" fill="none" stroke="#a63c3c" stroke-width="1.6" />
+              <path d="M 105 261 H 124 V 324 H 166" fill="none" stroke="#6c492a" stroke-width="1.6" />
+              <rect x="38" y="234" width="66" height="42" rx="4" fill="#2c2f36" stroke="#535763" stroke-width="1.4" />
+              <rect x="31" y="250" width="80" height="9" rx="2" fill="#353942" stroke="#535763" stroke-width="1.1" />
+              <g id="servo2-arm" style="transform-origin: 71px 255px">
+                <circle cx="71" cy="255" r="8" fill="#d8dbe0" stroke="#8a8e98" stroke-width="1.1" />
+                <rect x="67.5" y="229" width="7" height="28" rx="3.5" fill="#e6e8ec" stroke="#9ea2ac" stroke-width="0.9" />
+                <circle cx="71" cy="255" r="2.2" fill="#555963" />
+              </g>
+              <text x="71" y="292" fill="#a3a4ab" font-size="11" text-anchor="middle">Servo #2</text>
+            </g>
+
+            <g id="hw-exp-sw" class="hw-part hw-hidden">
+              <path d="M 248 123 V 64 H 284" fill="none" stroke="#5a85b0" stroke-width="1.8" />
+              <path d="M 255 123 V 72 H 284" fill="none" stroke="#4d5159" stroke-width="1.6" />
+              <rect x="284" y="52" width="32" height="32" rx="4" fill="#272a31" stroke="#505460" stroke-width="1.4" />
+              <circle cx="300" cy="68" r="9" fill="#3b3f4a" stroke="#7c808a" stroke-width="1.2" />
+              <text x="326" y="65" fill="#ececee" font-size="11.5" font-weight="500">Switch</text>
+              <text x="326" y="79" fill="#8a8c94" font-size="10.5" font-family="ui-monospace, monospace">IN #4</text>
+            </g>
+
+            <circle id="ring-out1" cx="331" cy="143" r="9" fill="none" stroke="#d89648" stroke-width="1.8" opacity="0" style="transition:opacity .3s" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <button class="t-step active" data-step="0" type="button"><small>01</small>Add servo<div class="t-prog"></div></button>
+        <button class="t-step" data-step="1" type="button"><small>02</small>Live test<div class="t-prog"></div></button>
+        <button class="t-step" data-step="2" type="button"><small>03</small>Add pot<div class="t-prog"></div></button>
+        <button class="t-step" data-step="3" type="button"><small>04</small>3 blocks<div class="t-prog"></div></button>
+        <button class="t-step" data-step="4" type="button"><small>05</small>Live debug<div class="t-prog"></div></button>
+        <button class="t-step" data-step="5" type="button"><small>06</small>+ Board 2<div class="t-prog"></div></button>
+        <button class="t-step" data-step="6" type="button"><small>07</small>Display<div class="t-prog"></div></button>
+        <button class="t-step" data-step="7" type="button"><small>08</small>Standalone<div class="t-prog"></div></button>
+        <button class="t-step" data-step="8" type="button"><small>09</small>Expand<div class="t-prog"></div></button>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -305,51 +584,19 @@
 <section id="why" style="padding-top:0">
   <div class="wrap">
     <div class="heading center reveal">
-      <span class="eyebrow">Why runIT</span>
-      <h2>The big four</h2>
-    </div>
-    <div class="grid g2 big">
-      <div class="card reveal">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
-        <h3>Flash once, never compile again</h3>
-        <p>One firmware for every board. Add a part, change a pin, set up Wi-Fi: it takes seconds in the app, not a
-          build-and-flash cycle.</p>
-      </div>
-      <div class="card reveal">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></div>
-        <h3>Logic that lives on the board</h3>
-        <p>Drop in blocks and the board runs them on its own: no phone, no PC, no cloud needed once it is set up, and it
-          starts again after a power cut.</p>
-      </div>
-      <div class="card reveal">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="9" width="6" height="6" rx="1.5"/><rect x="16" y="3" width="6" height="6" rx="1.5"/><rect x="16" y="15" width="6" height="6" rx="1.5"/><path d="M8 12h4M12 12V6h4M12 12v6h4"/></svg></div>
-        <h3>Many boards, one machine</h3>
-        <p>Every board runs the same firmware, so any of them joins a project. Link them by wire or wirelessly and they
-          work as one device: each runs its own logic, and all of them share their parts and screens.</p>
-      </div>
-      <div class="card reveal">
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div>
-        <h3>See it work, live</h3>
-        <p>Every value, device and error on screen while it runs. Pause, step, change, try again.</p>
-      </div>
-    </div>
-
-    <div class="heading center reveal" style="margin:96px 0 40px">
-      <h2 style="font-size:clamp(26px,3vw,34px)">And everything you would otherwise build yourself</h2>
+      <span class="eyebrow">Beyond the demo</span>
+      <h2>Everything you would otherwise build yourself</h2>
     </div>
     <div class="features reveal">
-      <div><h3>Describe your hardware, don't code it</h3><p>Tell runIT what is on your board; it knows the rest.</p></div>
       <div><h3>Popular parts just work</h3><p>Servos, motors, sensors, displays, power chips: ready to use, nothing to install.</p></div>
       <div><h3>Learn once, use everywhere</h3><p>A servo is a servo, on any pin, on any board. Swap a part, keep your logic.</p></div>
-      <div><h3>A screen in minutes</h3><p>Plug in a display, build the screen in the app and show your values, with no graphics code.</p></div>
       <div><h3>Wireless out of the box</h3><p>Bluetooth from the app, or Wi-Fi through MQTT into your IoT or home automation setup.</p></div>
       <div><h3>On your desk and in your pocket</h3><p>The app runs on your computer and on your Android phone: set up at the bench, take control in the field.</p></div>
       <div><h3>Your phone is the remote</h3><p>Steer your model or machine from the app, and mix live control with the logic on the board.</p></div>
       <div><h3>Updates over the air</h3><p>New firmware and new programs reach the board wirelessly: no cable, no taking the model apart.</p></div>
       <div><h3>Record what happened</h3><p>Log values and events over time and look back at what your project did.</p></div>
-      <div><h3>Safe by default</h3><p>It watches the power, reacts to faults and stops everything when the controller is lost.</p></div>
-      <div><h3>Errors that tell you what to do</h3><p>Every problem comes with a plain message and a hint, not a number.</p></div>
-      <div><h3>Grows with you</h3><p>When blocks are not enough, write your own part or block in C; it shows up in the app by itself.</p></div>
+      <div><h3>Safe by default</h3><p>Watches the power, reacts to faults and stops everything when the controller is lost.</p></div>
+      <div><h3>Grows with you</h3><p>Plain-language errors with hints, and when blocks are not enough, write your own part or block in C — it shows up in the app by itself.</p></div>
     </div>
   </div>
 </section>
@@ -358,50 +605,37 @@
   <div class="wrap">
     <div class="heading center reveal">
       <span class="eyebrow">The app</span>
-      <h2>Everything in one place</h2>
-      <p class="lead">Set up the parts, draw the screens, keep an eye on the power. Then send it to the board and watch it run.</p>
+      <h2>Built for real projects, not just demos</h2>
+      <p class="lead">Scale from a three-block prototype to a full machine with power budgets, fault handling and live remote control.</p>
     </div>
 
     <div class="show reveal">
       <div class="text">
-        <h3 style="font-size:26px">Add a part in seconds</h3>
-        <p>Pick the part, pick the pin, set it up. The app knows every setting the part has, with sensible defaults, and
-          checks your choices before anything reaches the board.</p>
+        <h3 style="font-size:26px">Real-world logic, without the boilerplate</h3>
+        <p>Wire up full control loops, mix live stick inputs with onboard automation, and watch every value update while it runs.</p>
         <ul>
-          <li>On a pin of the board or of a chip on it</li>
-          <li>On this board or on a board linked to it</li>
-          <li>Try its actions right away, before writing any logic</li>
+          <li>Pause, step through blocks and inspect live values on the wire</li>
+          <li>Stored in flash: restarts automatically after a power cut</li>
+          <li>Mix live remote control from your phone with logic on the board</li>
         </ul>
       </div>
       <figure class="window">
         <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <img src="assets/app-device.webp" width="1400" height="875" loading="lazy"
-          alt="Setting up a DC motor in the app: the motor driver and channel, direction, speed limits, ramps and its own operations">
+        <img src="assets/app-code.webp" width="1800" height="1125" loading="lazy"
+          alt="The runIT app: an RC crawler program in blocks. Every 20 ms it reads the throttle and steering sticks, maps them to motor speed and a steering angle, and warns when the battery runs low, next to the block library">
       </figure>
     </div>
 
     <div class="show flip reveal">
       <div class="text">
-        <h3 style="font-size:26px">Screens without graphics code</h3>
-        <p>Drop labels, bars, arcs, LEDs and charts on the screen and bind them to your values. A screen on one board can
-          show the values of another.</p>
-        <ul>
-          <li>What you see in the app is what the display shows</li>
-          <li>Values update live while the program runs</li>
-        </ul>
-      </div>
-      <figure class="window">
-        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <img src="assets/app-screens.webp" width="1400" height="875" loading="lazy"
-          alt="The screen editor: widgets on the left, and the display of a dashboard board showing the speed, battery, steering angle and motor current of the crawler board">
-      </figure>
-    </div>
-
-    <div class="show reveal">
-      <div class="text">
         <h3 style="font-size:26px">Power, handled</h3>
         <p>Set a power budget, the limits of your supply and your battery. The board keeps within them, negotiates USB-C
           PD, estimates the battery and responds to faults on its own.</p>
+        <ul>
+          <li>Budget mode with safety margin and external supply limits</li>
+          <li>Automatic USB-C PD negotiation and LiPo state estimation</li>
+          <li>Built-in fault policies for overcurrent and undervoltage</li>
+        </ul>
       </div>
       <figure class="window">
         <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -415,22 +649,9 @@
 <section id="how" style="background:var(--bg-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
   <div class="wrap">
     <div class="heading center reveal">
-      <span class="eyebrow">How it works</span>
-      <h2>From idea to running project</h2>
-      <p class="lead">Nothing to compile, nothing to flash again. Change it, send it, see it.</p>
-    </div>
-    <div class="steps reveal">
-      <div class="step on-app"><span class="where">app</span><h3>Describe</h3><p>Which parts are on each board and where they are connected.</p></div>
-      <div class="step on-app"><span class="where">app</span><h3>Build</h3><p>Put the logic together from blocks and draw the screens.</p></div>
-      <div class="step on-board"><span class="where">board</span><h3>Store</h3><p>The app sends the project to the board, which keeps it in its own memory.</p></div>
-      <div class="step on-board"><span class="where">board</span><h3>Run</h3><p>The board runs your logic on its own, and starts it again after a power cut.</p></div>
-      <div class="step on-app"><span class="where">app</span><h3>Watch and steer</h3><p>Live values, events and errors. Pause, step, take control.</p></div>
-    </div>
-    <p class="loop">↺ Tweak it and send it again: the change is on the board in seconds.</p>
-
-    <div class="heading center reveal" style="margin:96px 0 32px">
-      <h2 style="font-size:clamp(26px,3vw,34px)">One project, many boards</h2>
-      <p class="lead">Link boards by wire or wirelessly. They work as one machine, and one app reaches all of them: switch from board to board to set up, program and watch each one.</p>
+      <span class="eyebrow">Multi-board architecture</span>
+      <h2>One project, many boards</h2>
+      <p class="lead">Link boards by wire or wirelessly. They work as one machine, and one app reaches all of them — alongside MQTT, Node-RED and Home Assistant.</p>
     </div>
     <div class="diagram reveal">
       <svg viewBox="0 0 960 480" role="img" aria-labelledby="dg-title">
@@ -579,6 +800,163 @@ npm run app</pre></div>
 </footer>
 
 <script>
+  // Interactive 9-step hero walkthrough.
+  (function () {
+    const STEPS = [
+      { shot: 0, dur: 3400 },
+      { shot: 1, dur: 4200 },
+      { shot: 2, dur: 3400 },
+      { shot: 3, dur: 3800 },
+      { shot: 3, dur: 4400 },
+      { shot: 4, dur: 3600 },
+      { shot: 5, dur: 4200 },
+      { shot: 3, dur: 4000 },
+      { shot: 6, dur: 5000 }
+    ];
+
+    const el = (id) => document.getElementById(id);
+    const stepBtns = Array.from(document.querySelectorAll('.t-step'));
+    const progBars = stepBtns.map((b) => b.querySelector('.t-prog'));
+    const shots = Array.from(document.querySelectorAll('.app-shot'));
+
+    let currentStep = 0;
+    let stepElapsed = 0;
+    let motionClock = 0;
+    let autoPlay = true;
+    let lastTs = performance.now();
+
+    let angle = 90;
+    let prevAngle = 90;
+    let currentA = 0.14;
+    let motorSpin = 0;
+
+    function setOn(id, cond) { el(id).classList.toggle('on', cond); }
+
+    function applyStepVisuals(s) {
+      const st = STEPS[s];
+      shots.forEach((img, i) => img.classList.toggle('active', i === st.shot));
+      stepBtns.forEach((b, i) => {
+        b.classList.toggle('active', i === s);
+        if (!autoPlay) {
+          progBars[i].style.width = (i === s) ? '100%' : '0%';
+        } else if (i < s) {
+          progBars[i].style.width = '100%';
+        } else if (i > s) {
+          progBars[i].style.width = '0%';
+        }
+      });
+
+      setOn('hi-tab-dev', s === 0);
+      setOn('hi-servo-pin', s === 0);
+      setOn('hi-slider-box', s === 1);
+      setOn('live-slider-sync', s === 1);
+      setOn('hi-adc-item', s === 2);
+      setOn('hi-adc-volt', s === 2);
+      setOn('hi-tab-code', s === 3);
+      setOn('hi-dbg-icon', s === 4);
+      setOn('ov-debug-live', s === 4);
+      setOn('hi-board2', s === 5);
+      setOn('hi-tab-scr', s === 6);
+      setOn('hi-scr-board', s === 6);
+      setOn('hi-dc-chan', s === 8);
+      setOn('ov-dc-volt', s === 8);
+
+      el('hw-pot').classList.toggle('hw-hidden', s < 2);
+      el('hw-board2').classList.toggle('hw-hidden', s < 5);
+      el('hw-dc').classList.toggle('hw-hidden', s < 8);
+      el('hw-exp-i2c').classList.toggle('hw-hidden', s < 8);
+      el('hw-exp-s2').classList.toggle('hw-hidden', s < 8);
+      el('hw-exp-sw').classList.toggle('hw-hidden', s < 8);
+
+      el('ring-pwm0').setAttribute('opacity', (s === 0 || s === 1) ? '1' : '0');
+      el('ring-in0').setAttribute('opacity', (s === 2) ? '1' : '0');
+      el('ring-out1').setAttribute('opacity', (s === 8) ? '1' : '0');
+
+      el('pane-app').classList.toggle('disconnected', s === 7);
+    }
+
+    function renderHardware(deg, amps) {
+      const pct = deg / 180;
+      const volts = pct * 3.3;
+
+      el('servo-arm').style.transform = `rotate(${(deg - 90).toFixed(1)}deg)`;
+      el('hw-servo-txt').textContent = `PWM #0 · ${Math.round(deg)}°`;
+
+      el('pot-knob').style.transform = `rotate(${((pct - 0.5) * 260).toFixed(1)}deg)`;
+      el('hw-pot-txt').textContent = `IN #0 · ${volts.toFixed(2)} V`;
+
+      const sx = 822 + pct * (1184 - 822);
+      el('ov-slider-fill').setAttribute('x2', sx.toFixed(1));
+      el('ov-slider-knob').setAttribute('cx', sx.toFixed(1));
+      el('ov-slider-val').textContent = `${Math.round(deg)}`;
+
+      el('ov-dbg-v').textContent = `${volts.toFixed(2)} V`;
+      el('ov-dbg-deg').textContent = `${Math.round(deg)}°`;
+
+      const ampPct = Math.min(1, amps / 0.65);
+      el('hw-scr-deg').textContent = `${Math.round(deg)}°`;
+      el('hw-scr-arc').setAttribute('stroke-dashoffset', (141.4 * (1 - pct)).toFixed(1));
+      el('hw-scr-amp').textContent = `${amps.toFixed(2)} A`;
+      el('hw-scr-bar').setAttribute('width', Math.max(6, ampPct * 65).toFixed(1));
+      el('hw-scr-volt').textContent = `${volts.toFixed(2)} V`;
+    }
+
+    function goToStep(idx, fromUser) {
+      if (fromUser) autoPlay = false;
+      currentStep = (idx + STEPS.length) % STEPS.length;
+      stepElapsed = 0;
+      motionClock = 0;
+      applyStepVisuals(currentStep);
+    }
+
+    function tick(ts) {
+      const dt = Math.min(60, ts - lastTs);
+      lastTs = ts;
+      motionClock += dt;
+
+      if (autoPlay) {
+        stepElapsed += dt;
+        if (stepElapsed >= STEPS[currentStep].dur) goToStep(currentStep + 1, false);
+        progBars[currentStep].style.width = `${Math.min(100, (stepElapsed / STEPS[currentStep].dur) * 100).toFixed(1)}%`;
+      }
+
+      const p = (motionClock % STEPS[currentStep].dur) / STEPS[currentStep].dur;
+      let targetAngle = 90;
+      if (currentStep === 1) {
+        targetAngle = 90 + Math.sin(p * Math.PI * 2) * 70;
+      } else if (currentStep === 4 || currentStep === 6 || currentStep === 7 || currentStep === 8) {
+        targetAngle = 90 + Math.sin(p * Math.PI * 2 - 0.4) * 68;
+      } else if (currentStep === 5) {
+        targetAngle = 135;
+      }
+
+      if (currentStep === 8) {
+        const vLabel = p < 0.38 ? '6 V' : p < 0.72 ? '12 V' : '18 V';
+        el('hw-dc-volt').textContent = vLabel;
+        el('ov-volt-txt').textContent = 'Rail: ' + vLabel;
+        const spinRate = p < 0.38 ? 0.14 : p < 0.72 ? 0.28 : 0.42;
+        motorSpin = (motorSpin + dt * spinRate) % 360;
+        el('dc-shaft').style.transform = `rotate(${motorSpin.toFixed(1)}deg)`;
+        el('servo2-arm').style.transform = `rotate(${((90 - angle) * 0.65).toFixed(1)}deg)`;
+      }
+
+      prevAngle = angle;
+      angle += (targetAngle - angle) * Math.min(1, dt * 0.012);
+      const speed = Math.abs(angle - prevAngle) / Math.max(1, dt);
+      const baseAmp = currentStep === 8 ? 0.36 : 0.14;
+      const targetAmp = baseAmp + Math.min(0.42, speed * 2.4);
+      currentA += (targetAmp - currentA) * Math.min(1, dt * 0.015);
+
+      renderHardware(angle, currentA);
+      requestAnimationFrame(tick);
+    }
+
+    stepBtns.forEach((btn) => btn.addEventListener('click', () => goToStep(Number(btn.dataset.step), true)));
+
+    applyStepVisuals(0);
+    requestAnimationFrame(tick);
+  })();
+
   // Copy buttons: copy the command text, without the comment lines.
   document.querySelectorAll('.code button').forEach(function (b) {
     b.addEventListener('click', function () {
