@@ -28,7 +28,8 @@
     "tasks.statusbar.default.hide": true,
 
     // clangd's settings are window-wide. It asks the ESP toolchain's compilers (wherever they are installed, on Linux or
-    // Windows) for their system headers. Its path (clangd.path, the esp-clangd of ESP-IDF) goes in user settings.
-    "clangd.arguments": ["--background-index", "--query-driver=**/xtensa-esp*-elf-*,**/riscv32-esp-elf-*"]
+    // Windows) for their system headers, and the host gcc for those of runit-esp's host tests (tests/host/run.py). Its
+    // path (clangd.path, the esp-clangd of ESP-IDF) goes in user settings.
+    "clangd.arguments": ["--background-index", "--query-driver=**/xtensa-esp*-elf-*,**/riscv32-esp-elf-*,**/gcc*"]
   }
 }
