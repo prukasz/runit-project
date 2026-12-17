@@ -12,7 +12,7 @@ Describe the hardware, drop in logic, scale from one board to many. Or start rig
 [![Targets](https://img.shields.io/badge/targets-ESP32--S3%20%7C%20ESP32-informational.svg)](#getting-started)
 [![Status](https://img.shields.io/badge/status-active%20development-orange.svg)](#project-status)
 
-**[Website](https://prukasz.github.io/runit-project/)** · **[Roadmap](https://github.com/users/prukasz/projects/1)**
+**[Website](https://zip-tie.github.io/runit-project/)** · **[Roadmap](https://github.com/users/zip-tie/projects/1)**
 
 </div>
 
@@ -212,7 +212,7 @@ appears in the app with no code written for it.
 ### Clone
 
 ```sh
-git clone --recurse-submodules https://github.com/prukasz/runit-project.git
+git clone --recurse-submodules https://github.com/zip-tie/runit-project.git
 cd runit-project
 ```
 
