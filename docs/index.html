@@ -64,7 +64,8 @@
     border-bottom: 1px solid rgba(255, 255, 255, .06);
   }
   nav.top .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
-  .logo { font-weight: 800; font-size: 21px; text-decoration: none; letter-spacing: -.02em; }
+  .logo { display: inline-flex; align-items: center; font-weight: 800; font-size: 21px; text-decoration: none; letter-spacing: -.02em; }
+  .logo img { width: 24px; height: 24px; margin-right: 9px; display: block; }
   .logo span { color: var(--accent); }
   nav.top .links { display: flex; gap: 24px; margin-left: auto; }
   nav.top .links a { color: var(--muted); text-decoration: none; font-size: 15px; }
@@ -96,11 +97,6 @@
   .hero h1 em { font-style: normal; color: var(--accent); }
   .hero .lead { font-size: clamp(18px, 2.2vw, 21px); margin: 22px auto 0; max-width: 760px; }
   .hero .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
-  .pill {
-    display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; margin-bottom: 24px; border-radius: 999px;
-    background: var(--surface); border: 1px solid var(--border); color: var(--muted); font-size: 14px;
-  }
-  .pill i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(243, 146, 55, .18); }
 
   /* Interactive Hero Walkthrough */
   .hero .wrap { max-width: 1380px; }
@@ -305,7 +301,7 @@
 
 <nav class="top" aria-label="Main">
   <div class="wrap">
-    <a class="logo" href="#top">run<span>IT</span></a>
+    <a class="logo" href="#top"><img src="assets/logo.svg" alt="" width="24" height="24">run<span>IT</span></a>
     <div class="links">
       <a href="#why">Features</a>
       <a href="#app">The app</a>
@@ -322,7 +318,6 @@
 
 <header class="hero center" id="top">
   <div class="wrap">
-    <div class="pill"><i></i> Open source · ESP32-S3 and ESP32 · in active development</div>
     <h1>Stop fiddling,<br><em>just run it.</em></h1>
     <p class="lead">Your custom ESP32 board, one firmware, one simple app. Describe the hardware, drop in logic, scale from
       one board to many. Or start right away with the runIT board.</p>
@@ -802,7 +797,7 @@ npm run app</pre></div>
 
 <footer>
   <div class="wrap">
-    <a class="logo" href="#top">run<span>IT</span></a>
+    <a class="logo" href="#top"><img src="assets/logo.svg" alt="" width="24" height="24">run<span>IT</span></a>
     <span>Open source under the GPL v3.0 · © 2026 Łukasz Gójski and the runIT contributors</span>
     <div class="links">
       <a href="https://github.com/zip-tie/runit-esp">Firmware</a>
