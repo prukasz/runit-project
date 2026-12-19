@@ -1,0 +1,14 @@
+{
+  "servers": [
+    {
+      "extensions": ["c", "h"],
+      "command": ["node", "../tools/run-clangd.mjs"],
+      "rootDir": "runit-esp"
+    },
+    {
+      "extensions": ["ts", "tsx", "js", "jsx"],
+      "command": ["node", "../tools/run-ts-lsp.mjs"],
+      "rootDir": "runit-app"
+    }
+  ]
+}

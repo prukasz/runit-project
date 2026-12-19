@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+set -eu
+
+ROOT="$(git rev-parse --show-toplevel)"
+BRANCH="$(git symbolic-ref --short HEAD 2>/dev/null || true)"
+if [ -n "$BRANCH" ] && [ -f "$ROOT/tools/check-tasks.mjs" ]; then
+  exec node "$ROOT/tools/check-tasks.mjs" --branch "$BRANCH"
+fi

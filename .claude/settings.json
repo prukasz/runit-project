@@ -1,0 +1,57 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__lsp",
+      "Bash(npm run check:ui)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run shot*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '{\"hookSpecificOutput\":{\"hookEventName\":\"PreToolUse\",\"additionalContext\":\"Prefer LSP (mcp__lsp: clangd for C via compile_commands.json, TS LSP for runit-app) or code graph for symbol definitions, references, macros and callers. Use Grep only for literal text, comments or JSON.\"}}'"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/protect-generated.mjs\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/ui-check-hook.mjs\" --edit"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/ui-check-hook.mjs\" --stop"
+          },
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/tools/check-tasks.mjs\" --stop"
+          }
+        ]
+      }
+    ]
+  }
+}
